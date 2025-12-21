@@ -1,3 +1,4 @@
+<!-- eslint-disable vue/multi-word-component-names -->
 <script setup lang="ts">
 import { apiUserLogin } from '@/api/user'
 import { ref } from 'vue'
@@ -24,6 +25,7 @@ const handleLogin = async () => {
     document.cookie = `hexToken=${token};expires=${new Date(expired)};`
     router.push('/product-management')
   } catch (error) {
+    console.error(error)
     alert('登入失敗')
   } finally {
     isProcessLogin.value = false

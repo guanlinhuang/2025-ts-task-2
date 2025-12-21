@@ -1,3 +1,4 @@
+<!-- eslint-disable vue/multi-word-component-names -->
 <script setup lang="ts">
 import { apiUserLogout } from '@/api/user'
 import { sidebarData } from '@/constants'
@@ -34,7 +35,8 @@ const handleLogout = async () => {
   isProcessLogout.value = true
   try {
     await apiUserLogout()
-  } catch (error) {
+  } catch(error) {
+    console.error(error)
   } finally {
     isProcessLogout.value = true
     router.push('/login')

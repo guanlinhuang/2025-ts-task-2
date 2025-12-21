@@ -27,6 +27,6 @@
     "erasableSyntaxOnly": false,
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true,
-    "noUnusedParameters": true
+    "noUnusedParameters": true,
   }
 }

@@ -1,3 +1,4 @@
+<!-- eslint-disable vue/multi-word-component-names -->
 <script setup lang="ts">
 import { apiCheckLoginStatus } from '@/api/user'
 import Header from '@/components/Header.vue'
@@ -13,6 +14,7 @@ const checkLoginStatus = async () => {
   try {
     await apiCheckLoginStatus()
   } catch (error) {
+    console.error(error)
     alert('請重新登入')
     router.push('/login')
   } finally {

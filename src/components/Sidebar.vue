@@ -1,3 +1,4 @@
+<!-- eslint-disable vue/multi-word-component-names -->
 <script setup lang="ts">
 import { sidebarData } from '@/constants'
 </script>
@@ -10,7 +11,7 @@ import { sidebarData } from '@/constants'
         v-for="sidebarItem in sidebarData"
         :to="sidebarItem.path"
         activeClass="active"
-        class="nav-link"
+        class="nav-link" :key="sidebarItem.path"
       >
         <i class="fas fa-box-open me-3" style="width: 1rem"></i>{{ sidebarItem.name }}
       </RouterLink>

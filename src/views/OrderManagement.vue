@@ -45,6 +45,7 @@ const getOrders = async () => {
     orders.value = res.data.orders
     pagination.value = res.data.pagination
   } catch (error) {
+    console.error(error)
     alert('取得訂單列表失敗')
   }
 }
@@ -65,6 +66,7 @@ const deleteOrder = async (orderId: string) => {
   try {
     await apiDeleteOrder(orderId)
   } catch (error) {
+    console.error(error)
     alert('刪除訂單失敗')
   } finally {
     getOrders()
@@ -135,7 +137,7 @@ const deleteOrder = async (orderId: string) => {
               <span aria-hidden="true">&laquo;</span>
             </button>
           </li>
-          <li v-for="pageNum in pagination?.total_pages" class="page-item">
+          <li v-for="(pageNum, index) in pagination?.total_pages" class="page-item" :key="index">
             <button
               @click="currentPage = pageNum.toString()"
               :disabled="currentPage === pageNum.toString()"
