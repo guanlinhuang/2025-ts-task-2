@@ -1,10 +1,8 @@
-import { fileURLToPath, resolve, URL } from 'node:url'
-
+import { fileURLToPath, URL } from 'node:url'
 import vue from '@vitejs/plugin-vue'
 import { defineConfig } from 'vite'
 import vueDevTools from 'vite-plugin-vue-devtools'
 
-// https://vite.dev/config/
 export default defineConfig({
   base: '/2025-ts-task-2/',
   plugins: [vue(), vueDevTools()],
@@ -15,14 +13,8 @@ export default defineConfig({
   },
   build: {
     target: 'esnext',
-    rollupOptions: {
-      input: {
-        main: resolve(__dirname, 'index.html'),
-      },
-      output: {
-        dir: resolve(__dirname, 'dist'),
-      },
-    },
+    outDir: 'dist', // 指定輸出資料夾
+    // 刪掉 rollupOptions.input 和 output
   },
   css: {
     preprocessorOptions: {
@@ -34,4 +26,3 @@ export default defineConfig({
     },
   },
 })
-
